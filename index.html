@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = new URLSearchParams(location.search).get("theme");
+      if (theme !== "light" && theme !== "dark") {
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+      }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <title>Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data</title>
+  <meta name="description" content="Portfolio of Angel Gabriel Rodríguez López, a CCNA-certified junior developer in Chetumal, Mexico, open to remote US roles in software, cloud (AWS), and data.">
+  <meta name="author" content="Angel Gabriel Rodríguez López">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://angelrodlit-gif.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Angel Gabriel Rodríguez López">
+  <meta property="og:url" content="https://angelrodlit-gif.github.io/">
+  <meta property="og:title" content="Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data">
+  <meta property="og:description" content="CCNA-certified junior developer in Chetumal, Mexico, open to remote roles in the United States in software, cloud (AWS), and data.">
+  <meta property="og:image" content="https://angelrodlit-gif.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Angel Gabriel Rodríguez López, Junior Software Developer, Cloud (AWS) and Data">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data">
+  <meta name="twitter:description" content="CCNA-certified junior developer in Chetumal, Mexico, open to remote roles in the United States in software, cloud (AWS), and data.">
+  <meta name="twitter:image" content="https://angelrodlit-gif.github.io/assets/og.jpg">
+  <meta name="twitter:image:alt" content="Angel Gabriel Rodríguez López, Junior Software Developer, Cloud (AWS) and Data">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/portrait/apple-touch.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Angel Gabriel Rodríguez López",
+    "jobTitle": "Junior Software Developer",
+    "description": "Junior Software Developer | Cloud (AWS) | Data",
+    "email": "mailto:angel.rodl.it@gmail.com",
+    "url": "https://angelrodlit-gif.github.io/",
+    "image": "https://angelrodlit-gif.github.io/assets/portrait/angel.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Chetumal",
+      "addressRegion": "Quintana Roo",
+      "addressCountry": "MX"
+    },
+    "sameAs": [
+      "https://github.com/angelrodlIT-gif",
+      "https://www.linkedin.com/in/angel-gabriel-rodríguez-lópez-b796bb423"
+    ],
+    "knowsLanguage": ["es", "en"],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Cisco Certified Network Associate (CCNA)",
+        "credentialCategory": "certification",
+        "identifier": "CSCO15055190",
+        "recognizedBy": { "@type": "Organization", "name": "Cisco" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Oracle Cloud Infrastructure Certified AI Foundations Associate",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Oracle" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">Angel Rodríguez</a>
+      <div class="header-tools">
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path>
+          </svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Chetumal, Quintana Roo, Mexico · Open to remote</p>
+          <h1 id="hero-name">Angel Gabriel Rodríguez López</h1>
+          <p class="headline">Junior Software Developer | Cloud (AWS) | Data</p>
+          <p class="lede">CCNA-certified network engineer who models data, builds backends, and deploys systems. Recent work includes a biometric gym desktop app, a document-review service on Linux with Docker and HTTPS, and platform demonstrations on AWS.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/Angel-Rodriguez-Resume.pdf" download="Angel-Rodriguez-Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 4v11"></path>
+                <path d="M7 11l5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              Download resume
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/angelrodlIT-gif" target="_blank" rel="noopener noreferrer me">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"></path>
+              </svg>
+              GitHub
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <a class="btn btn-ghost" href="mailto:angel.rodl.it@gmail.com?subject=Junior%20remote%20role">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M4 7l8 6 8-6"></path>
+              </svg>
+              Email
+            </a>
+          </div>
+          <ul class="facts" aria-label="Highlights">
+            <li>CCNA</li>
+            <li>English B2</li>
+            <li>Spanish native</li>
+            <li>UAQROO, in progress</li>
+          </ul>
+        </div>
+        <figure class="portrait-frame">
+          <picture>
+            <source srcset="assets/portrait/angel.webp" type="image/webp">
+            <img src="assets/portrait/angel.jpg" width="840" height="840" alt="Portrait of Angel Gabriel Rodríguez López, seated in an office and facing the camera." fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="section-kicker">About</p>
+        <h2 id="about-title">Network engineering, applied to software and data.</h2>
+        <p class="lede">I am finishing a Network Engineering degree at the Universidad Autónoma del Estado de Quintana Roo (UAQROO), expected December 2026. I hold an active CCNA and the Oracle Cloud Infrastructure Certified AI Foundations Associate credential.</p>
+        <p>I have modeled data in PostgreSQL, including schemas, migrations, and quality checks. I have built backends with FastAPI and C# / .NET, deployed a system on Linux with Docker and HTTPS, and prepared platform demonstrations on AWS.</p>
+        <p>I am looking for a junior remote role in the United States in software, cloud (AWS), or data. Spanish is my native language. My English is B2. I am based in Chetumal, Quintana Roo, Mexico.</p>
+        <ol class="timeline">
+          <li>
+            <span class="when">2022 – Dec 2026</span>
+            <span>Network Engineering, UAQROO. In progress, expected December 2026.</span>
+          </li>
+          <li>
+            <span class="when">Feb 2025 – Jun 2025</span>
+            <span><a href="#gym">Gym management system</a> for a private client. Desktop app, local beta.</span>
+          </li>
+          <li>
+            <span class="when">Sep 2026 – Nov 2026</span>
+            <span><a href="#document-review">Document-review system</a> for the Instituto de Transparencia. Deployed, production test pending.</span>
+          </li>
+          <li>
+            <span class="when">Nov 2026 – present</span>
+            <span><a href="#techcards">TechCards SRS</a>, a personal spaced-repetition API. In progress.</span>
+          </li>
+          <li>
+            <span class="when">Nov 2026 – present</span>
+            <span><a href="#brezal">Co-founder, Brezal</a>. On pause. Operations, planning, and the AWS deployment.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="section-kicker">Work</p>
+        <h2 id="work-title">Selected projects</h2>
+        <p class="lede">Three case studies, plus a personal API that is also on the resume. Dates and scope match the CV.</p>
+        <nav class="work-jump" aria-label="Projects">
+          <a href="#gym">Gym system</a>
+          <a href="#document-review">Document review</a>
+          <a href="#brezal">Brezal</a>
+          <a href="#techcards">TechCards SRS</a>
+        </nav>
+
+        <article class="case" id="gym" aria-labelledby="gym-title">
+          <p class="kicker">01 · Private client · Feb 2025 – Jun 2025</p>
+          <h3 id="gym-title">Gym management system with biometric access</h3>
+          <div class="case-layout">
+            <div class="copy">
+              <h4>Problem</h4>
+              <p>A private client needed a Windows desktop system for gym memberships, billing, and fingerprint access control.</p>
+              <h4>Role</h4>
+              <p>Developer. I designed and built the application.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>A WPF desktop app on .NET Framework 4.8, with business and data logic in a separate core library (ADO.NET) and a biometric module for the reader.</li>
+                <li>Four relational tables: Members, Memberships, Payments, and Visits.</li>
+                <li>1:N fingerprint identification with an in-memory template cache, so a scan does not query SQL Server each time. Enrollment uses a DigitalPersona U.are.U 4500 reader.</li>
+                <li>Atomic billing with row locks (<code>UPDLOCK</code>, <code>ROWLOCK</code>) and cumulative membership terms, so a renewal adds remaining days instead of resetting the term.</li>
+              </ul>
+              <h4>Status</h4>
+              <p>Beta. It ran locally only and was not deployed to the cloud. The system is in a pilot, pending client investment.</p>
+            </div>
+            <aside class="case-aside">
+              <p class="status status-beta">Beta · local only</p>
+              <h4>Stack</h4>
+              <ul class="tags">
+                <li>C#</li>
+                <li>.NET Framework 4.8</li>
+                <li>WPF</li>
+                <li>SQL Server</li>
+                <li>ADO.NET</li>
+                <li>DigitalPersona SDK</li>
+              </ul>
+              <p class="repo-link"><a href="https://github.com/angelrodlIT-gif/gym-management-system-biometric" target="_blank" rel="noopener noreferrer">View the repository (MIT)<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </aside>
+          </div>
+
+          <!--
+            DEMO MEDIA: gym
+            Screenshots live in assets/projects/gym/.
+            They are optimized copies of Docs/Images/ from
+            https://github.com/angelrodlIT-gif/gym-management-system-biometric
+            The source repo has no GIFs.
+            To add or replace media, drop a file in that folder and edit the list below.
+            See assets/projects/gym/README.md for the original filenames.
+          -->
+          <h4 class="gallery-heading">Screenshots</h4>
+          <ul class="gallery">
+            <li>
+              <button class="shot" type="button" data-caption="Dashboard">
+                <img src="assets/projects/gym/01-dashboard.webp" width="1067" height="712" alt="Gym app home screen with a sidebar, recent payments, and income charts." loading="lazy" decoding="async">
+                <span>Dashboard</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Members">
+                <img src="assets/projects/gym/02-members.webp" width="1068" height="709" alt="Members screen with a searchable table of status, plan, and dates." loading="lazy" decoding="async">
+                <span>Members</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Register a member">
+                <img src="assets/projects/gym/03-register-member.webp" width="1009" height="457" alt="Register member form for personal details, before fingerprint capture." loading="lazy" decoding="async">
+                <span>Register a member</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Fingerprint enrollment">
+                <img src="assets/projects/gym/04-fingerprint-enrollment.webp" width="1011" height="449" alt="Fingerprint enrollment step on a DigitalPersona reader, showing sample 3 of 4." loading="lazy" decoding="async">
+                <span>Fingerprint enrollment</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Membership plans">
+                <img src="assets/projects/gym/05-memberships.webp" width="1069" height="708" alt="Membership plans table with duration and price, and a form to add a plan." loading="lazy" decoding="async">
+                <span>Membership plans</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Payments">
+                <img src="assets/projects/gym/06-payments.webp" width="1071" height="709" alt="Payments screen with totals by membership type and a date filter." loading="lazy" decoding="async">
+                <span>Payments</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Register a payment">
+                <img src="assets/projects/gym/07-register-payment.webp" width="333" height="392" alt="Payment registration dialog with membership, price, and payment date." loading="lazy" decoding="async">
+                <span>Register a payment</span>
+              </button>
+            </li>
+            <li>
+              <button class="shot" type="button" data-caption="Visits">
+                <img src="assets/projects/gym/08-visits.webp" width="1069" height="711" alt="Visit registration screen with a short list of recorded visits." loading="lazy" decoding="async">
+                <span>Visits</span>
+              </button>
+            </li>
+          </ul>
+          <p class="note">Screenshots from the public repository, taken while the app ran locally. Names and amounts on screen are data inside the app, not results I am claiming here.</p>
+        </article>
+
+        <article class="case" id="document-review" aria-labelledby="doc-title">
+          <p class="kicker">02 · Instituto de Transparencia · Sep 2026 – Nov 2026</p>
+          <h3 id="doc-title">Document-review system for a state transparency office</h3>
+          <div class="case-layout">
+            <div class="copy">
+              <h4>Problem</h4>
+              <p>Attorneys at a state government transparency office (Instituto de Transparencia) needed a system to review documents.</p>
+              <h4>Role</h4>
+              <p>Developer. I built the system and deployed it on the office’s Linux server.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>An HTTPS service running in Docker on the agency’s Linux server, ready for a 2027 pilot.</li>
+                <li>The backend data model and quality checks: a 9-table PostgreSQL schema, transactional migrations with SHA-256 integrity checks and advisory locking, versioned data contracts, and validators with synthetic tests.</li>
+                <li>Notification-chronology validation and reconciliation tests, implemented in PostgreSQL and FastAPI.</li>
+              </ul>
+              <h4>Status</h4>
+              <p>Developed and deployed from September to November 2026. A real production test is still pending.</p>
+            </div>
+            <aside class="case-aside">
+              <p class="status status-ok">Deployed · pilot pending</p>
+              <h4>Stack</h4>
+              <ul class="tags">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>HTTPS</li>
+              </ul>
+              <p class="note">No public repository for this project.</p>
+            </aside>
+          </div>
+
+          <!--
+            DEMO MEDIA: document-review
+            Drop screenshots or a video in assets/projects/document-review/
+            (for example 01-screenshot.webp or demo.mp4).
+            Then replace the <figure class="media-placeholder"> below
+            with an <img> or <video controls> pointing at that file.
+            Do not add a repository URL.
+            See assets/projects/document-review/README.md.
+          -->
+          <h4 class="gallery-heading">Demo</h4>
+          <figure class="media-placeholder">
+            <figcaption>
+              <strong>Demo coming soon</strong>
+              <span>Screenshots or a short video of the deployed system will go here.</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="case" id="brezal" aria-labelledby="brezal-title">
+          <p class="kicker">03 · Co-founder · Nov 2026 – present</p>
+          <h3 id="brezal-title">Brezal — software for notary offices in Mexico</h3>
+          <div class="case-layout">
+            <div class="copy">
+              <h4>Problem</h4>
+              <p>Brezal is a software startup for notary offices and law practices in Mexico. The product needed an AWS environment where the team could run demonstrations.</p>
+              <h4>Role</h4>
+              <p>Co-founder. I handle operations and business planning. I also finished the AWS deployment used for platform demonstrations. I did not build the application. Core development was done by my co-founder’s team.</p>
+              <h4>What I did</h4>
+              <ul>
+                <li>Operations and business planning for the startup.</li>
+                <li>Finished the AWS deployment. Demonstrations of the platform run on AWS.</li>
+              </ul>
+              <h4>Status</h4>
+              <p>The startup is on pause. There are no commercial outcomes to report.</p>
+            </div>
+            <aside class="case-aside">
+              <p class="status status-pause">On pause</p>
+              <h4>Stack</h4>
+              <ul class="tags">
+                <li>AWS (deployment and demos)</li>
+              </ul>
+              <p class="note">No public repository. The application stack belongs to the team that built the product.</p>
+            </aside>
+          </div>
+
+          <!--
+            DEMO MEDIA: brezal
+            Drop screenshots or a video in assets/projects/brezal/
+            (for example 01-screenshot.webp or demo.mp4).
+            Then replace the <figure class="media-placeholder"> below
+            with an <img> or <video controls> pointing at that file.
+            Do not link a repository for Brezal.
+            See assets/projects/brezal/README.md.
+          -->
+          <h4 class="gallery-heading">Demo</h4>
+          <figure class="media-placeholder">
+            <figcaption>
+              <strong>Demo coming soon</strong>
+              <span>Screenshots or a short video of the AWS demonstration will go here.</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="case" id="techcards" aria-labelledby="techcards-title">
+          <p class="kicker">Personal project · Nov 2026 – present</p>
+          <h3 id="techcards-title">TechCards SRS</h3>
+          <div class="case-layout">
+            <div class="copy">
+              <h4>Problem</h4>
+              <p>A spaced-repetition REST API (SM-2) for practicing technical English before interviews.</p>
+              <h4>Role</h4>
+              <p>Developer. I built the API and the test pipeline.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>54 endpoints, 7 PostgreSQL tables, and 9 Alembic migrations, using FastAPI, SQLAlchemy 2, and Docker Compose.</li>
+                <li>173 pytest tests passing in CI on GitHub Actions, on SQLite and PostgreSQL, including migration checks and a Docker image build.</li>
+                <li>The work is organized across 6 milestones, 40 issues, and 46 pull requests.</li>
+              </ul>
+              <h4>Status</h4>
+              <p>In progress. The repository is public.</p>
+            </div>
+            <aside class="case-aside">
+              <p class="status status-ok">In progress</p>
+              <h4>Stack</h4>
+              <ul class="tags">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>SQLAlchemy 2</li>
+                <li>Alembic</li>
+                <li>Docker</li>
+                <li>GitHub Actions</li>
+                <li>pytest</li>
+              </ul>
+              <p class="repo-link"><a href="https://github.com/angelrodlIT-gif/techcards-srs" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="wrap">
+        <p class="section-kicker">Skills</p>
+        <h2 id="skills-title">Tools I use</h2>
+        <div class="skill-grid">
+          <article class="panel">
+            <h3>Cloud and DevOps</h3>
+            <ul class="tags">
+              <li>AWS (demos)</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+              <li>Linux (Debian)</li>
+              <li>VMware ESXi</li>
+              <li>Windows Server</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Networking</h3>
+            <ul class="tags">
+              <li>Cisco routing and switching</li>
+              <li>TCP/IP</li>
+              <li>Subnetting</li>
+              <li>Network segmentation</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Programming languages</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>C#</li>
+              <li>Java</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Backend and data</h3>
+            <ul class="tags">
+              <li>FastAPI</li>
+              <li>PostgreSQL</li>
+              <li>SQLAlchemy 2</li>
+              <li>Alembic</li>
+              <li>SQL Server</li>
+              <li>ADO.NET</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Tools</h3>
+            <ul class="tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>pytest</li>
+              <li>Docker Compose</li>
+              <li>Technical documentation</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Languages</h3>
+            <ul class="tags">
+              <li>Spanish, native</li>
+              <li>English, B2</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section" aria-labelledby="cert-title">
+      <div class="wrap">
+        <p class="section-kicker">Certifications</p>
+        <h2 id="cert-title">Credentials</h2>
+        <div class="cert-grid">
+          <article class="panel">
+            <h3 class="cert-name">Cisco Certified Network Associate (CCNA)</h3>
+            <p>Cisco · Active</p>
+            <p class="muted">Cisco ID CSCO15055190</p>
+          </article>
+          <article class="panel">
+            <h3 class="cert-name">Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
+            <p>Oracle</p>
+            <p class="muted">No issue date is listed on the resume.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="edu-title">
+      <div class="wrap">
+        <p class="section-kicker">Education</p>
+        <h2 id="edu-title">UAQROO</h2>
+        <article class="panel">
+          <h3 class="cert-name">Network Engineering</h3>
+          <p>Universidad Autónoma del Estado de Quintana Roo (UAQROO)</p>
+          <p class="muted">2022 – December 2026 (expected) · In progress</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title">Open to a junior remote role.</h2>
+          <p class="lede">Software, cloud (AWS), or data, for a team in the United States. I read every email. I am based in Chetumal, Quintana Roo, Mexico.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:angel.rodl.it@gmail.com?subject=Junior%20remote%20role">Email Angel</a>
+            <a class="btn btn-ghost" href="https://github.com/angelrodlIT-gif" target="_blank" rel="noopener noreferrer me">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/angel-gabriel-rodríguez-lópez-b796bb423" target="_blank" rel="noopener noreferrer me">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <p class="contact-mail"><a href="mailto:angel.rodl.it@gmail.com">angel.rodl.it@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Angel Gabriel Rodríguez López</p>
+      <p><a href="#top">Back to top</a> · <a href="assets/Angel-Rodriguez-Resume.pdf" download="Angel-Rodriguez-Resume.pdf">Resume (PDF)</a></p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+    <div class="lb-controls">
+      <button class="btn btn-ghost" type="button" data-lb-prev>Previous</button>
+      <button class="btn btn-ghost" type="button" data-lb-next>Next</button>
+      <button class="btn btn-primary" type="button" data-lb-close>Close</button>
+    </div>
+    <figure class="lb-figure">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </dialog>
+  <script src="main.js" defer></script>
+</body>
+</html>
