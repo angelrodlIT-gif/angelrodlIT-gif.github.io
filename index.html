@@ -289,43 +289,6 @@
 
 
 
-    /* evidence */
-    .evidence { margin-top: 1.4rem; border-top: 1px dashed var(--line); padding-top: 1rem; }
-    .evidence > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1rem; }
-    .evidence > summary::-webkit-details-marker { display: none; }
-    .evidence > summary:hover { color: var(--primary); }
-    .ev-count { font-weight: 500; color: var(--muted); font-size: 0.92rem; }
-    .chev-sm { width: 2rem; height: 2rem; margin-left: auto; }
-    .evidence[open] .chev-sm { transform: rotate(180deg); }
-    .diagram { margin: 1.1rem 0 0; }
-    .diagram-title { font: 400 1.25rem var(--spicy); color: var(--secondary); margin-bottom: 0.6rem; }
-    .diagram-scroll { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem; }
-    .diagram svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
-    .dg-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
-    .dg-node.dg-main rect { stroke: var(--primary); stroke-width: 2; }
-    .dg-node.dg-ext rect { fill: var(--bg); stroke-dasharray: 5 4; }
-    .dg-title { fill: var(--text); font-size: 14px; font-weight: 700; text-anchor: middle; }
-    .dg-sub { fill: var(--muted); font-size: 11.5px; text-anchor: middle; }
-    .dg-link { stroke: var(--decorative); stroke-width: 2; fill: none; }
-    .dg-head { fill: var(--decorative); }
-    .dg-label { fill: var(--decorative); font-size: 11.5px; font-weight: 600; text-anchor: middle; }
-    .dg-frame { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
-    .dg-frame-label { fill: var(--muted); font-size: 12.5px; font-weight: 600; }
-    .dg-docker { fill: color-mix(in srgb, var(--decorative) 7%, transparent); stroke: color-mix(in srgb, var(--decorative) 45%, transparent); stroke-width: 1.5; }
-    .dg-docker-label { fill: var(--decorative); font-size: 12px; font-weight: 700; }
-    .dg-pill rect { fill: color-mix(in srgb, var(--tertiary) 10%, transparent); stroke: color-mix(in srgb, var(--tertiary) 40%, transparent); }
-    .dg-pill text { fill: var(--text); font-size: 12px; text-anchor: middle; }
-    .docs { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .docs li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.9rem 1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
-    .docs svg { flex: none; width: 1.4rem; height: 1.4rem; color: var(--success); margin-top: 0.1rem; }
-    .docs b { display: block; font-size: 0.98rem; line-height: 1.35; }
-    .docs span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
-    @media (max-width: 700px) {
-      .diagram-scroll { overflow-x: auto; }
-      .diagram svg { min-width: 600px; }
-      .docs { grid-template-columns: 1fr; }
-    }
-
     /* Aurora cursor spotlight: two soft glows follow the pointer with no delay,
        and cards light up their border where the cursor is. Desktop pointers only. */
     #app { position: relative; z-index: 1; }
@@ -454,65 +417,6 @@
             return '<ellipse class="node' + (i === 4 ? " p" : i === 9 ? " s" : "") + '" cx="' + n[0] + '" cy="' + n[1] + '" rx="0.45" ry="0.8"/>';
           }).join("") + "</svg></div>";
 
-        /* ---------- evidence diagrams (inline SVG, theme-aware via CSS classes) ---------- */
-        function box(x, y, w, h, title, sub, cls) {
-          var lines = sub ? sub.split(" · ") : [];
-          var top = y + h / 2 - (lines.length * 15) / 2 - 1;
-          return '<g class="dg-node' + (cls ? " " + cls : "") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12"/>' +
-            '<text class="dg-title" x="' + (x + w / 2) + '" y="' + top + '">' + esc(title) + "</text>" +
-            lines.map(function (l, k) { return '<text class="dg-sub" x="' + (x + w / 2) + '" y="' + (top + 18 + k * 15) + '">' + esc(l) + "</text>"; }).join("") + "</g>";
-        }
-        function dgLink(x1, y1, x2, y2, label) {
-          return '<path class="dg-link" d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" marker-end="url(#dg-arrow)"/>' +
-            (label ? '<text class="dg-label" x="' + (x1 + x2) / 2 + '" y="' + ((y1 + y2) / 2 - 8) + '">' + esc(label) + "</text>" : "");
-        }
-        var defs = '<defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker></defs>';
-
-        function diagramIqtp(l) {
-          return '<svg viewBox="0 0 760 330" role="img" aria-label="' + esc(l.users + " → " + l.https + " → " + l.server + ": " + l.web + ", " + l.api + ", " + l.db) + '">' + defs +
-            box(10, 120, 170, 76, l.users, l.usersSub, "dg-ext") +
-            dgLink(184, 158, 248, 158, l.https) +
-            '<rect class="dg-frame" x="252" y="14" width="500" height="306" rx="18"/>' +
-            '<text class="dg-frame-label" x="270" y="40">' + esc(l.server) + "</text>" +
-            '<rect class="dg-docker" x="268" y="54" width="468" height="170" rx="14"/>' +
-            '<text class="dg-docker-label" x="284" y="76">' + esc(l.docker) + "</text>" +
-            box(284, 92, 118, 116, l.web, l.webSub) +
-            dgLink(404, 150, 422, 150) +
-            box(424, 92, 172, 116, l.api, l.apiSub, "dg-main") +
-            dgLink(598, 150, 616, 150) +
-            box(618, 92, 104, 116, l.db, l.dbSub) +
-            '<g class="dg-pill"><rect x="268" y="238" width="468" height="32" rx="16"/><text x="502" y="259">' + esc(l.mig + " · " + l.migSub) + "</text></g>" +
-            '<g class="dg-pill"><rect x="268" y="278" width="468" height="32" rx="16"/><text x="502" y="299">' + esc(l.tests) + "</text></g>" +
-            "</svg>";
-        }
-
-        function diagramSedarpe(l) {
-          return '<svg viewBox="0 0 760 300" role="img" aria-label="' + esc(l.internet + " → " + l.fw + " → " + l.core + " → " + l.srv + ", " + l.access + ", " + l.wifi) + '">' + defs +
-            box(10, 115, 110, 60, l.internet, "", "dg-ext") +
-            dgLink(124, 145, 166, 145) +
-            box(170, 105, 130, 80, l.fw, l.fwSub, "dg-main") +
-            dgLink(304, 145, 346, 145) +
-            box(350, 105, 140, 80, l.core, "") +
-            dgLink(492, 130, 556, 55) + dgLink(492, 145, 556, 145) + dgLink(492, 160, 556, 235) +
-            '<text class="dg-label" x="420" y="210">' + esc(l.trunk) + " →</text>" +
-            box(560, 14, 190, 82, l.srv, l.srvSub) +
-            box(560, 104, 190, 82, l.access, l.users + " · " + l.usersSub) +
-            box(560, 194, 190, 82, l.wifi, l.wifiSub) +
-            "</svg>";
-        }
-
-        function evidence(ev, i) {
-          var docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>';
-          var body = '<figure class="diagram"><figcaption class="diagram-title">' + esc(ev.diagramTitle) + "</figcaption>" +
-              '<div class="diagram-scroll">' + (i === 0 ? diagramIqtp(ev.labels) : diagramSedarpe(ev.labels)) + "</div>" +
-              '<p class="note">' + esc(ev.caption) + "</p></figure>" +
-            '<ul class="docs">' + ev.docs.map(function (d) {
-              return "<li>" + docIcon + "<div><b>" + esc(d.title) + "</b><span>" + esc(d.detail) + "</span></div></li>";
-            }).join("") + "</ul>";
-          return '<details class="evidence" data-project="evidence-' + i + '"><summary><span>' + esc(ui.evidence) + '</span><span class="ev-count">' + esc(ev.diagramTitle) + " · " + ev.docs.length + '</span><span class="chev chev-sm" aria-hidden="true"></span></summary>' +
-            c.lazy(body) + "</details>";
-        }
-
         function project(item, data) {
           var media = "";
           if (data.demo) {
@@ -596,15 +500,13 @@
               "<h2>" + esc(ui.titles.experience) + "</h2>" +
               t.experience.map(function (e, i) {
                 var data = s.experience[i];
-                var ev = t.evidence && t.evidence[i];
                 return '<article class="card" id="' + data.id + '">' +
                   '<div class="top"><span class="date">' + esc(e.dates) + '</span><span class="status' + (data.tone === "ok" ? " ok" : "") + '">' + esc(e.status) + "</span></div>" +
                   '<h3 style="margin-top:0.4rem">' + esc(e.role) + "</h3>" +
                   '<p class="meta">' + esc(e.project) + "</p>" +
                   '<p class="org">' + esc(e.org) + (e.note ? " · " + esc(e.note) : "") + "</p>" +
                   '<ul class="bullets">' + e.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-                  c.tags(data.stack, "pills") +
-                  (ev ? evidence(ev, i) : "") + "</article>";
+                  c.tags(data.stack, "pills") + "</article>";
               }).join("") +
             "</div></section>" +
 

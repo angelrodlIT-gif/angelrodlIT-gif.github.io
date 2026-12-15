@@ -97,7 +97,6 @@ window.SITE = {
       demoOpen: "Open the demo full screen",
       demoShort: "Interactive demo",
       expand: "Show details",
-      evidence: "Evidence",
       realShots: "Screenshots of the real app",
       screenshotsNote: "Screenshots from the public repository, taken while the app ran locally. Names and amounts are sample data.",
       prev: "Previous",
@@ -184,43 +183,6 @@ window.SITE = {
           "Coordinated a team of 4 in assessing the existing network to find faults and improvement opportunities; reorganized the topology with segmentation.",
           "Deployed Windows Server with Active Directory and pfSense as the firewall; configured access points with separate SSIDs and switches with trunk links.",
           "Documented the resulting infrastructure and provided technical support to users."
-        ]
-      }
-    ],
-    evidence: [
-      {
-        diagramTitle: "System architecture",
-        caption: "Simplified architecture of the system as deployed. Component names only; no internal data, hostnames, or addresses.",
-        labels: {
-          users: "Users", usersSub: "9 attorneys + the director",
-          https: "HTTPS",
-          server: "Institute's Linux server", docker: "Docker",
-          web: "Web app", webSub: "Vue 3",
-          api: "API", apiSub: "FastAPI · role-based permissions · secure sessions",
-          db: "Database", dbSub: "PostgreSQL · 20+ tables",
-          mig: "Versioned migrations", migSub: "SHA-256 checksums · advisory locks",
-          tests: "Tests against a real PostgreSQL instance"
-        },
-        docs: [
-          { title: "Delivery accepted by the Head of IT", detail: "Written confirmation available on request." },
-          { title: "Now maintained by the institute's engineering team", detail: "Delivered in November 2026." }
-        ]
-      },
-      {
-        diagramTitle: "Resulting network design",
-        caption: "Conceptual diagram of the reorganized network. Generic segment names; no real addresses, hostnames, or rules.",
-        labels: {
-          internet: "Internet",
-          fw: "Firewall", fwSub: "pfSense",
-          core: "Core switch", trunk: "Trunk links",
-          access: "Access switches",
-          srv: "Servers segment", srvSub: "Windows Server · Active Directory",
-          users: "User segments", usersSub: "Separated by area",
-          wifi: "Access points", wifiSub: "Independent SSIDs"
-        },
-        docs: [
-          { title: "Official certificates", detail: "Professional residency and social service at SEDARPE. Available on request." },
-          { title: "Infrastructure documentation", detail: "Written during the internship. Internal to SEDARPE, not published." }
         ]
       }
     ],
@@ -315,7 +277,6 @@ window.SITE = {
       demoOpen: "Abrir la demo en pantalla completa",
       demoShort: "Demo interactiva",
       expand: "Ver detalles",
-      evidence: "Evidencia",
       realShots: "Capturas de la app real",
       screenshotsNote: "Capturas del repositorio público, tomadas con la app en ejecución local. Los nombres y montos son datos de ejemplo.",
       prev: "Anterior",
@@ -402,43 +363,6 @@ window.SITE = {
           "Coordiné a un equipo de 4 personas en el diagnóstico de la red existente para identificar fallas y oportunidades de mejora; reorganicé la topología con segmentación.",
           "Implementé Windows Server con Active Directory y pfSense como firewall; configuré puntos de acceso con SSIDs independientes y switches con enlaces troncales.",
           "Documenté la infraestructura resultante y di soporte técnico a usuarios."
-        ]
-      }
-    ],
-    evidence: [
-      {
-        diagramTitle: "Arquitectura del sistema",
-        caption: "Arquitectura simplificada del sistema tal como se desplegó. Solo nombres de componentes; sin datos internos, nombres de equipos ni direcciones.",
-        labels: {
-          users: "Usuarios", usersSub: "9 abogados + el director",
-          https: "HTTPS",
-          server: "Servidor Linux del Instituto", docker: "Docker",
-          web: "Aplicación web", webSub: "Vue 3",
-          api: "API", apiSub: "FastAPI · permisos por rol · sesiones seguras",
-          db: "Base de datos", dbSub: "PostgreSQL · más de 20 tablas",
-          mig: "Migraciones versionadas", migSub: "Checksums SHA-256 · advisory locks",
-          tests: "Pruebas contra PostgreSQL real"
-        },
-        docs: [
-          { title: "Entrega aceptada por el Jefe de TI", detail: "Constancia por escrito disponible a solicitud." },
-          { title: "Hoy a cargo del equipo de ingeniería del Instituto", detail: "Entregado en noviembre de 2026." }
-        ]
-      },
-      {
-        diagramTitle: "Diseño de red resultante",
-        caption: "Diagrama conceptual de la red reorganizada. Nombres de segmento genéricos; sin direcciones, nombres de equipos ni reglas reales.",
-        labels: {
-          internet: "Internet",
-          fw: "Firewall", fwSub: "pfSense",
-          core: "Switch principal", trunk: "Enlaces troncales",
-          access: "Switches de acceso",
-          srv: "Segmento de servidores", srvSub: "Windows Server · Active Directory",
-          users: "Segmentos de usuarios", usersSub: "Separados por área",
-          wifi: "Puntos de acceso", wifiSub: "SSIDs independientes"
-        },
-        docs: [
-          { title: "Constancias oficiales", detail: "Residencia profesional y servicio social en SEDARPE. Disponibles a solicitud." },
-          { title: "Documentación de la infraestructura", detail: "Elaborada durante la residencia. Interna de SEDARPE, no se publica." }
         ]
       }
     ],

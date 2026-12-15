@@ -33,10 +33,6 @@ The site is a single page (`index.html`) in English with a Spanish toggle (EN/ES
 
 `demo/gym/` is a browser simulation of the gym desktop app, embedded in the Gym project. It reproduces the WPF screens (Home, Members, Payments, Memberships, Visits, Access control) with in-memory sample data, and ports the real rules from the C# code: `VigenciaCalculador` (renewals keep remaining days), the payment transaction with `UPDLOCK, ROWLOCK` (shown in the "Under the hood" SQL panel), automatic status updates, and 1:N fingerprint matching (simulated with a button). It is labeled as a simulation on every screen. Projects are collapsible; the demo iframe and the screenshots are only inserted when a project (and the screenshots section) is opened (`c.lazy` in `assets/js/common.js`). Embedded with `?embed=1`, the demo reports its height to the page so the iframe never shows its own scrollbar. `?lang=es` switches it to Spanish. Reloading resets the data.
 
-### Experience evidence
-
-Each experience card has a collapsible “Evidence” section (loaded only when opened) with an inline SVG diagram drawn in `index.html` (`diagramIqtp`, `diagramSedarpe`) and a short list of documents marked “available on request”. Labels, captions and documents live in `evidence` in `content.js`. The diagrams use component and segment names only: never add real case data, hostnames, IP addresses or firewall rules.
-
 To change a sentence, edit it in both `en` and `es` in `content.js`.
 
 Preview locally from this folder:
