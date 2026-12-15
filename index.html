@@ -10,51 +10,397 @@
         try { theme = localStorage.getItem("theme"); } catch (e) {}
       }
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <title>Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data</title>
-  <meta name="description" content="Portfolio of Angel Gabriel Rodríguez López, a CCNA-certified junior developer in Chetumal, Mexico, open to remote US roles in software, cloud (AWS), and data.">
-  <meta name="author" content="Angel Gabriel Rodríguez López">
-  <meta name="theme-color" content="#f3efe6">
+  <title>Angel Gabriel Rodríguez López — Software Developer | Backend, Cloud &amp; Infrastructure</title>
+  <meta name="description" content="Software developer in Chetumal, Mexico (CCNA). Backend with Python, FastAPI, and PostgreSQL, plus the Linux, Docker, AWS, and networking to run it. Open to remote work.">
+  <meta name="theme-color" content="#0d0f12">
   <link rel="canonical" href="https://angelrodlit-gif.github.io/">
+  <meta name="author" content="Angel Gabriel Rodríguez López">
+  <link rel="alternate" hreflang="en" href="https://angelrodlit-gif.github.io/">
+  <link rel="alternate" hreflang="es" href="https://angelrodlit-gif.github.io/?lang=es">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_MX">
   <meta property="og:site_name" content="Angel Gabriel Rodríguez López">
   <meta property="og:url" content="https://angelrodlit-gif.github.io/">
-  <meta property="og:title" content="Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data">
-  <meta property="og:description" content="CCNA-certified junior developer in Chetumal, Mexico, open to remote roles in the United States in software, cloud (AWS), and data.">
-  <meta property="og:image" content="https://angelrodlit-gif.github.io/assets/og.jpg">
+  <meta property="og:title" content="Angel Gabriel Rodríguez López — Software Developer">
+  <meta property="og:description" content="Python, FastAPI, and PostgreSQL, deployed on Linux, Docker, and AWS. CCNA. Open to remote work.">
+  <meta property="og:image" content="https://angelrodlit-gif.github.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Angel Gabriel Rodríguez López, Junior Software Developer, Cloud (AWS) and Data">
+  <meta property="og:image:alt" content="Angel Gabriel Rodríguez López, Software Developer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Angel Gabriel Rodríguez López — Junior Software Developer | Cloud (AWS) | Data">
-  <meta name="twitter:description" content="CCNA-certified junior developer in Chetumal, Mexico, open to remote roles in the United States in software, cloud (AWS), and data.">
-  <meta name="twitter:image" content="https://angelrodlit-gif.github.io/assets/og.jpg">
-  <meta name="twitter:image:alt" content="Angel Gabriel Rodríguez López, Junior Software Developer, Cloud (AWS) and Data">
+  <meta name="twitter:title" content="Angel Gabriel Rodríguez López — Software Developer">
+  <meta name="twitter:description" content="Python, FastAPI, and PostgreSQL, deployed on Linux, Docker, and AWS. CCNA. Open to remote work.">
+  <meta name="twitter:image" content="https://angelrodlit-gif.github.io/assets/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/portrait/apple-touch.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sriracha&display=swap">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <style>
+    @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/outfit-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/outfit-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+
+    /* Palette and type direction inspired by joshwcomeau.com (reference only). */
+    :root {
+      --bg: #ffffff;
+      --surface: #f3f5f9;
+      --surface-2: #e9edf4;
+      --text: #0b0e14;
+      --muted: #4d5765;
+      --faint: #6b7684;
+      --line: #dde2ea;
+      --primary: #4d38ff;
+      --secondary: #e0006e;
+      --tertiary: #3d0b8d;
+      --decorative: #3f9ccc;
+      --success: #00875a;
+      --on-primary: #ffffff;
+      --glow: rgba(77, 56, 255, 0.12);
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 32px rgba(16, 24, 40, 0.08);
+      --sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+      --spicy: "Sriracha", "Outfit", cursive;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+      --spring: linear(0, 0.1407 4.43%, 0.9383 16.72%, 1.0774 20.43%, 1.1493 24.31%, 1.1629 26.95%, 1.1536 29.93%, 1.0168 43.09%, 0.9766 51%, 1.0033 76.88%, 1);
+      --max: 72rem;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d0f12;
+      --surface: #1a1f23;
+      --surface-2: #222930;
+      --text: #e3e6e8;
+      --muted: #9ca8b4;
+      --faint: #75808a;
+      --line: #2c3339;
+      --primary: #809fff;
+      --secondary: #ff1a81;
+      --tertiary: #e6b3ff;
+      --decorative: #66aacc;
+      --success: #00cc88;
+      --on-primary: #0d0f12;
+      --glow: rgba(128, 159, 255, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1.125rem/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    ::selection { background: rgba(255, 236, 143, 0.9); color: #000; }
+    :root[data-theme="dark"] ::selection { background: rgba(139, 133, 173, 0.35); color: inherit; }
+    a { color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--primary); color: var(--on-primary); padding: 0.5rem 1rem; border-radius: 8px; }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .header-inner { display: flex; align-items: center; gap: 2rem; height: 4.5rem; }
+    .wordmark { font-weight: 700; font-size: 1.3rem; color: var(--primary); text-decoration: none; letter-spacing: -0.01em; }
+    .wordmark span { font-family: var(--spicy); font-weight: 400; color: var(--secondary); margin: 0 0.1em; font-size: 0.95em; }
+    .site-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+    .site-nav a { display: block; padding: 0.4rem 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem; }
+    .site-nav a:hover { background: var(--surface); }
+    .header-tools { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+    .icon-btn {
+      width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 0; border-radius: 50%;
+      background: transparent; color: var(--text); cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface); }
+    .icon-btn svg { width: 1.3rem; height: 1.3rem; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+    .lang-btn { height: 2.5rem; border-color: var(--line); font-family: var(--sans); color: var(--text); }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-toggle { display: none; }
+
+    @media (max-width: 860px) {
+      .header-inner { gap: 0.75rem; }
+      .nav-toggle { display: grid; }
+      .site-nav { position: absolute; top: 4.5rem; left: 0; right: 0; display: none; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .site-nav.is-open { display: block; }
+      .site-nav ul { flex-direction: column; padding: 0.5rem 1rem 1rem; }
+    }
+
+    /* hero */
+    .hero { position: relative; overflow: hidden; padding: 4.5rem 0 5.5rem; }
+    .hero-art { position: absolute; inset: 0; pointer-events: none; }
+    .hero-art svg { width: 100%; height: 100%; }
+    .hero-art .link { stroke: var(--decorative); stroke-opacity: 0.28; stroke-width: 1.5; fill: none; }
+    .hero-art .node { fill: var(--decorative); opacity: 0.55; }
+    .hero-art .node.p { fill: var(--primary); }
+    .hero-art .node.s { fill: var(--secondary); }
+    .hero-art .glow { fill: var(--glow); }
+    .hero-grid { position: relative; max-width: 46rem; }
+    .hello { margin: 0 0 0.25rem; font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.2 var(--spicy); color: var(--secondary); transform: rotate(-2deg); transform-origin: left; display: inline-block; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+    .headline { margin: 0.75rem 0 0; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--primary); }
+    .stack-line { margin: 0.35rem 0 0; color: var(--faint); font-size: 1rem; }
+    .loc { margin: 1.5rem 0 0; color: var(--muted); font-size: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; }
+    .lede { margin: 1rem 0 0; max-width: 36rem; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.3rem; border-radius: 10px;
+      font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent;
+      transition: transform 600ms var(--spring);
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn svg { width: 1.1rem; height: 1.1rem; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-ghost { color: var(--text); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .sticker {
+      display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 0.75rem; padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--surface); color: var(--text); font-size: 0.9rem; font-weight: 600;
+    }
+    .sticker i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent); }
+
+    /* sections */
+    .section { padding: 4.5rem 0; }
+    .label { margin: 0 0 0.75rem; color: var(--secondary); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    h2 { margin: 0 0 2rem; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.015em; max-width: 44rem; }
+    h3 { margin: 0; font-size: 1.4rem; line-height: 1.3; }
+    .divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+    /* story */
+    .story-grid { display: grid; grid-template-columns: 1fr 19rem; gap: 4rem; align-items: start; }
+    .chapters { list-style: none; margin: 0; padding: 0; position: relative; }
+    .chapters::before { content: ""; position: absolute; left: 0.55rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: linear-gradient(var(--primary), var(--tertiary), var(--secondary)); opacity: 0.45; border-radius: 2px; }
+    .chapter { position: relative; padding: 0 0 2.5rem 2.75rem; }
+    .chapter:last-child { padding-bottom: 0; }
+    .chapter::before {
+      content: ""; position: absolute; left: 0; top: 0.4rem; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--primary);
+    }
+    .chapter:last-child::before { border-color: var(--secondary); background: var(--secondary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--secondary) 25%, transparent); }
+    .when { display: inline-block; margin-bottom: 0.35rem; font: 600 0.85rem var(--mono); color: var(--decorative); }
+    .chapter p { margin: 0.5rem 0 0; color: var(--muted); max-width: 40rem; }
+    .chapter a.more { display: inline-block; margin-top: 0.5rem; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1rem; }
+    .chapter a.more:hover { color: var(--primary); }
+
+    .glance { position: sticky; top: 6rem; }
+    .glance .label { margin-bottom: 1rem; }
+    .arrow-list { list-style: none; margin: 0; padding: 0; }
+    .arrow-list li { position: relative; padding-left: 1.8rem; margin: 0 0 1rem; line-height: 1.35; }
+    .arrow-list li::before {
+      content: ""; position: absolute; left: 0; top: 0.35em; width: 1rem; height: 0.75rem;
+      background: var(--text); opacity: 0.85;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1 6h13M9 1l5 5-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1 6h13M9 1l5 5-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .arrow-list b { display: block; font-size: 1.35rem; color: var(--primary); line-height: 1.1; }
+    .arrow-list span { color: var(--muted); font-size: 0.95rem; }
+
+    /* cards */
+    .card { background: var(--surface); border-radius: 18px; padding: 1.75rem; }
+    .card + .card { margin-top: 1.25rem; }
+    .meta { margin: 0.3rem 0 0; color: var(--primary); font-weight: 600; font-size: 1.05rem; }
+    .org { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.98rem; }
+    .top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    .date { font: 600 0.85rem var(--mono); color: var(--decorative); white-space: nowrap; }
+    .status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .status::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--faint); }
+    .status.ok { color: var(--success); }
+    .status.ok::before { background: var(--success); }
+    .bullets { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--text); }
+    .bullets li { margin: 0.45rem 0; }
+    .bullets li::marker { color: var(--tertiary); }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+    .pills li { padding: 0.2rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; font-size: 0.92rem; color: var(--text); background: var(--bg); }
+    .repo { margin: 1rem 0 0; font-weight: 700; font-size: 1rem; }
+    .repo a { color: var(--text); text-decoration: none; }
+    .repo a:hover { color: var(--primary); }
+
+    /* collapsible projects */
+    details.project { background: var(--surface); border-radius: 18px; border: 1px solid transparent; transition: border-color 0.2s ease; }
+    details.project + details.project { margin-top: 1.25rem; }
+    details.project:hover, details.project[open] { border-color: var(--line); }
+    details.project > summary { list-style: none; cursor: pointer; display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.75rem; }
+    details.project > summary::-webkit-details-marker { display: none; }
+    details.project > summary .grow { flex: 1; min-width: 0; }
+    details.project > summary:hover h3 { color: var(--primary); }
+    .hint { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; font-weight: 700; font-size: 1rem; }
+    .demo-tag { padding: 0.1rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); font-size: 0.85rem; font-weight: 600; }
+    details.project[open] .hint-text { display: none; }
+    .chev {
+      flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%;
+      background: var(--bg); color: var(--text); transition: transform 600ms var(--spring);
+    }
+    .chev::before { content: ""; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+    details.project[open] .chev { transform: rotate(180deg); }
+    .project-body { padding: 0 1.75rem 1.75rem; }
+    .demo-heading { margin: 1.75rem 0 0.75rem; font: 400 1.35rem var(--spicy); color: var(--secondary); }
+    .demo-frame { border-radius: 14px; overflow: hidden; background: #e9ebe4; box-shadow: var(--shadow); }
+    .demo-frame iframe { display: block; width: 100%; height: 640px; border: 0; }
+    .note { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .real-shots { margin-top: 1.25rem; }
+    .real-shots summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+    .shot { all: unset; display: block; cursor: zoom-in; border-radius: 10px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); transition: transform 600ms var(--spring); }
+    .shot:hover { transform: translateY(-3px) rotate(-0.5deg); }
+    .shot:focus-visible { outline: 2px solid var(--primary); }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top left; }
+    .shot span { display: block; padding: 0.4rem 0.6rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* skills / credentials */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .grid3 .card + .card { margin-top: 0; }
+    .grid3 h3 { font-size: 1.15rem; }
+    .grid3 p { margin: 0.4rem 0 0; }
+    .muted { color: var(--muted); font-size: 0.98rem; }
+
+    /* contact */
+    .contact {
+      position: relative; padding: 3rem; border-radius: 24px; background: var(--surface); overflow: hidden;
+    }
+    .contact::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+      background: linear-gradient(120deg, var(--primary), var(--tertiary), var(--secondary));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .contact .spicy { margin: 0; font: 400 1.6rem var(--spicy); color: var(--secondary); }
+    .contact h2 { margin: 0.25rem 0 0.75rem; }
+    .contact p { color: var(--muted); max-width: 40rem; }
+    footer { padding: 2.5rem 0 1rem; color: var(--faint); font-size: 0.95rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    footer a { color: var(--muted); }
+
+
+
+    /* evidence */
+    .evidence { margin-top: 1.4rem; border-top: 1px dashed var(--line); padding-top: 1rem; }
+    .evidence > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1rem; }
+    .evidence > summary::-webkit-details-marker { display: none; }
+    .evidence > summary:hover { color: var(--primary); }
+    .ev-count { font-weight: 500; color: var(--muted); font-size: 0.92rem; }
+    .chev-sm { width: 2rem; height: 2rem; margin-left: auto; }
+    .evidence[open] .chev-sm { transform: rotate(180deg); }
+    .diagram { margin: 1.1rem 0 0; }
+    .diagram-title { font: 400 1.25rem var(--spicy); color: var(--secondary); margin-bottom: 0.6rem; }
+    .diagram-scroll { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem; }
+    .diagram svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+    .dg-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+    .dg-node.dg-main rect { stroke: var(--primary); stroke-width: 2; }
+    .dg-node.dg-ext rect { fill: var(--bg); stroke-dasharray: 5 4; }
+    .dg-title { fill: var(--text); font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .dg-sub { fill: var(--muted); font-size: 11.5px; text-anchor: middle; }
+    .dg-link { stroke: var(--decorative); stroke-width: 2; fill: none; }
+    .dg-head { fill: var(--decorative); }
+    .dg-label { fill: var(--decorative); font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+    .dg-frame { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .dg-frame-label { fill: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .dg-docker { fill: color-mix(in srgb, var(--decorative) 7%, transparent); stroke: color-mix(in srgb, var(--decorative) 45%, transparent); stroke-width: 1.5; }
+    .dg-docker-label { fill: var(--decorative); font-size: 12px; font-weight: 700; }
+    .dg-pill rect { fill: color-mix(in srgb, var(--tertiary) 10%, transparent); stroke: color-mix(in srgb, var(--tertiary) 40%, transparent); }
+    .dg-pill text { fill: var(--text); font-size: 12px; text-anchor: middle; }
+    .docs { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .docs li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.9rem 1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+    .docs svg { flex: none; width: 1.4rem; height: 1.4rem; color: var(--success); margin-top: 0.1rem; }
+    .docs b { display: block; font-size: 0.98rem; line-height: 1.35; }
+    .docs span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+    @media (max-width: 700px) {
+      .diagram-scroll { overflow-x: auto; }
+      .diagram svg { min-width: 600px; }
+      .docs { grid-template-columns: 1fr; }
+    }
+
+    /* Aurora cursor spotlight: two soft glows follow the pointer with no delay,
+       and cards light up their border where the cursor is. Desktop pointers only. */
+    #app { position: relative; z-index: 1; }
+    .spotlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; }
+    .spotlight.on { opacity: 1; }
+    .spotlight span {
+      position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform;
+      filter: blur(40px);
+    }
+    .spotlight .a {
+      width: 560px; height: 560px; margin: -280px 0 0 -280px;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 34%, transparent), color-mix(in srgb, var(--tertiary) 14%, transparent) 55%, transparent);
+    }
+    .spotlight .b {
+      width: 760px; height: 420px; margin: -210px 0 0 -380px;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--secondary) 16%, transparent), color-mix(in srgb, var(--decorative) 10%, transparent) 60%, transparent);
+    }
+    :root:not([data-theme="dark"]) .spotlight { mix-blend-mode: multiply; }
+    :root:not([data-theme="dark"]) .spotlight .a { background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--tertiary) 8%, transparent) 55%, transparent); }
+    :root:not([data-theme="dark"]) .spotlight .b { background: radial-gradient(closest-side, color-mix(in srgb, var(--secondary) 9%, transparent), transparent); }
+
+    .card, details.project, .contact { position: relative; isolation: isolate; }
+    .card::after, details.project::after, .contact::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+      opacity: 0; transition: opacity 0.35s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%);
+    }
+    .card::before, details.project::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      opacity: 0; transition: opacity 0.35s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--primary), color-mix(in srgb, var(--tertiary) 60%, transparent) 40%, transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .card:hover::after, .card:hover::before, details.project:hover::after, details.project:hover::before, .contact:hover::after { opacity: 1; }
+    @media (hover: none), (pointer: coarse) {
+      .spotlight { display: none; }
+      .card::before, .card::after, details.project::before, details.project::after, .contact::after { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .glance { position: static; }
+      .grid3 { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 1.05rem; }
+      details.project > summary, .card { padding: 1.25rem; }
+      .project-body { padding: 0 1.25rem 1.25rem; }
+      .contact { padding: 1.75rem; }
+      .demo-frame iframe { height: 560px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .chev, .shot, body { transition: none; }
+      .btn:hover, .shot:hover { transform: none; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Angel Gabriel Rodríguez López",
-    "jobTitle": "Junior Software Developer",
-    "description": "Junior Software Developer | Cloud (AWS) | Data",
+    "jobTitle": "Software Developer",
+    "description": "Software Developer | Backend, Cloud & Infrastructure | Python, FastAPI, PostgreSQL | Linux, Docker, AWS | CCNA",
     "email": "mailto:angel.rodl.it@gmail.com",
     "url": "https://angelrodlit-gif.github.io/",
-    "image": "https://angelrodlit-gif.github.io/assets/portrait/angel.jpg",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Chetumal",
       "addressRegion": "Quintana Roo",
       "addressCountry": "MX"
     },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma del Estado de Quintana Roo" },
     "sameAs": [
       "https://github.com/angelrodlIT-gif",
       "https://www.linkedin.com/in/angel-gabriel-rodríguez-lópez-b796bb423"
@@ -70,7 +416,7 @@
       },
       {
         "@type": "EducationalOccupationalCredential",
-        "name": "Oracle Cloud Infrastructure Certified AI Foundations Associate",
+        "name": "Oracle Cloud Infrastructure AI Foundations Associate",
         "credentialCategory": "certification",
         "recognizedBy": { "@type": "Organization", "name": "Oracle" }
       }
@@ -79,493 +425,270 @@
   </script>
 </head>
 <body id="top">
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top">Angel Rodríguez</a>
-      <div class="header-tools">
-        <nav id="site-nav" class="site-nav" aria-label="Primary">
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path>
-          </svg>
-        </button>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span class="sr-only">Menu</span>
-          <span class="burger" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div class="spotlight" aria-hidden="true"><span class="b"></span><span class="a"></span></div>
+  <div id="app"></div>
 
-  <main id="content">
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Chetumal, Quintana Roo, Mexico · Open to remote</p>
-          <h1 id="hero-name">Angel Gabriel Rodríguez López</h1>
-          <p class="headline">Junior Software Developer | Cloud (AWS) | Data</p>
-          <p class="lede">CCNA-certified network engineer who models data, builds backends, and deploys systems. Recent work includes a biometric gym desktop app, a document-review service on Linux with Docker and HTTPS, and platform demonstrations on AWS.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="assets/Angel-Rodriguez-Resume.pdf" download="Angel-Rodriguez-Resume.pdf">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 4v11"></path>
-                <path d="M7 11l5 5 5-5"></path>
-                <path d="M5 20h14"></path>
-              </svg>
-              Download resume
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/angelrodlIT-gif" target="_blank" rel="noopener noreferrer me">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"></path>
-              </svg>
-              GitHub
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-            <a class="btn btn-ghost" href="mailto:angel.rodl.it@gmail.com?subject=Junior%20remote%20role">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M4 7l8 6 8-6"></path>
-              </svg>
-              Email
-            </a>
-          </div>
-          <ul class="facts" aria-label="Highlights">
-            <li>CCNA</li>
-            <li>English B2</li>
-            <li>Spanish native</li>
-            <li>UAQROO, in progress</li>
-          </ul>
-        </div>
-        <figure class="portrait-frame">
-          <picture>
-            <source srcset="assets/portrait/angel.webp" type="image/webp">
-            <img src="assets/portrait/angel.jpg" width="840" height="840" alt="Portrait of Angel Gabriel Rodríguez López, seated in an office and facing the camera." fetchpriority="high" decoding="async">
-          </picture>
-        </figure>
-      </div>
-    </section>
+  <script>
+    window.VIEW = {
+      index: 0,
+      root: "",
+      themeColors: { light: "#ffffff", dark: "#0d0f12" },
+      render: function (c) {
+        var t = c.t, s = c.s, ui = t.ui, esc = c.esc, A = c.asset, st = t.story;
+        var resume = A(s.resume[c.lang]);
+        var mailto = "mailto:" + s.email;
+        var keys = ["about", "experience", "projects", "skills", "education", "contact"];
+        var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        var down = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>';
 
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="wrap">
-        <p class="section-kicker">About</p>
-        <h2 id="about-title">Network engineering, applied to software and data.</h2>
-        <p class="lede">I am finishing a Network Engineering degree at the Universidad Autónoma del Estado de Quintana Roo (UAQROO), expected December 2026. I hold an active CCNA and the Oracle Cloud Infrastructure Certified AI Foundations Associate credential.</p>
-        <p>I have modeled data in PostgreSQL, including schemas, migrations, and quality checks. I have built backends with FastAPI and C# / .NET, deployed a system on Linux with Docker and HTTPS, and prepared platform demonstrations on AWS.</p>
-        <p>I am looking for a junior remote role in the United States in software, cloud (AWS), or data. Spanish is my native language. My English is B2. I am based in Chetumal, Quintana Roo, Mexico.</p>
-        <ol class="timeline">
-          <li>
-            <span class="when">2022 – Dec 2026</span>
-            <span>Network Engineering, UAQROO. In progress, expected December 2026.</span>
-          </li>
-          <li>
-            <span class="when">Feb 2025 – Jun 2025</span>
-            <span><a href="#gym">Gym management system</a> for a private client. Desktop app, local beta.</span>
-          </li>
-          <li>
-            <span class="when">Sep 2026 – Nov 2026</span>
-            <span><a href="#document-review">Document-review system</a> for the Instituto de Transparencia. Deployed, production test pending.</span>
-          </li>
-          <li>
-            <span class="when">Nov 2026 – present</span>
-            <span><a href="#techcards">TechCards SRS</a>, a personal spaced-repetition API. In progress.</span>
-          </li>
-          <li>
-            <span class="when">Nov 2026 – present</span>
-            <span><a href="#brezal">Co-founder, Brezal</a>. On pause. Operations, planning, and the AWS deployment.</span>
-          </li>
-        </ol>
-      </div>
-    </section>
+        // Decorative network graph for the hero: a nod to the network-engineering background.
+        var nodes = [[6, 30], [16, 62], [27, 22], [38, 78], [52, 40], [63, 12], [71, 66], [82, 30], [92, 74], [97, 18]];
+        var links = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [4, 5], [4, 6], [5, 7], [6, 8], [7, 8], [7, 9], [2, 5]];
+        var art = '<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
+          links.map(function (l) {
+            var a = nodes[l[0]], b = nodes[l[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 6;
+            return '<path class="link" vector-effect="non-scaling-stroke" d="M' + a[0] + " " + a[1] + " Q" + mx + " " + my + " " + b[0] + " " + b[1] + '"/>';
+          }).join("") + "</svg>" +
+          '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0">' +
+          nodes.map(function (n, i) {
+            return '<ellipse class="node' + (i === 4 ? " p" : i === 9 ? " s" : "") + '" cx="' + n[0] + '" cy="' + n[1] + '" rx="0.45" ry="0.8"/>';
+          }).join("") + "</svg></div>";
 
-    <section id="work" class="section" aria-labelledby="work-title">
-      <div class="wrap">
-        <p class="section-kicker">Work</p>
-        <h2 id="work-title">Selected projects</h2>
-        <p class="lede">Three case studies, plus a personal API that is also on the resume. Dates and scope match the CV.</p>
-        <nav class="work-jump" aria-label="Projects">
-          <a href="#gym">Gym system</a>
-          <a href="#document-review">Document review</a>
-          <a href="#brezal">Brezal</a>
-          <a href="#techcards">TechCards SRS</a>
-        </nav>
+        /* ---------- evidence diagrams (inline SVG, theme-aware via CSS classes) ---------- */
+        function box(x, y, w, h, title, sub, cls) {
+          var lines = sub ? sub.split(" · ") : [];
+          var top = y + h / 2 - (lines.length * 15) / 2 - 1;
+          return '<g class="dg-node' + (cls ? " " + cls : "") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12"/>' +
+            '<text class="dg-title" x="' + (x + w / 2) + '" y="' + top + '">' + esc(title) + "</text>" +
+            lines.map(function (l, k) { return '<text class="dg-sub" x="' + (x + w / 2) + '" y="' + (top + 18 + k * 15) + '">' + esc(l) + "</text>"; }).join("") + "</g>";
+        }
+        function dgLink(x1, y1, x2, y2, label) {
+          return '<path class="dg-link" d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" marker-end="url(#dg-arrow)"/>' +
+            (label ? '<text class="dg-label" x="' + (x1 + x2) / 2 + '" y="' + ((y1 + y2) / 2 - 8) + '">' + esc(label) + "</text>" : "");
+        }
+        var defs = '<defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker></defs>';
 
-        <article class="case" id="gym" aria-labelledby="gym-title">
-          <p class="kicker">01 · Private client · Feb 2025 – Jun 2025</p>
-          <h3 id="gym-title">Gym management system with biometric access</h3>
-          <div class="case-layout">
-            <div class="copy">
-              <h4>Problem</h4>
-              <p>A private client needed a Windows desktop system for gym memberships, billing, and fingerprint access control.</p>
-              <h4>Role</h4>
-              <p>Developer. I designed and built the application.</p>
-              <h4>What I built</h4>
-              <ul>
-                <li>A WPF desktop app on .NET Framework 4.8, with business and data logic in a separate core library (ADO.NET) and a biometric module for the reader.</li>
-                <li>Four relational tables: Members, Memberships, Payments, and Visits.</li>
-                <li>1:N fingerprint identification with an in-memory template cache, so a scan does not query SQL Server each time. Enrollment uses a DigitalPersona U.are.U 4500 reader.</li>
-                <li>Atomic billing with row locks (<code>UPDLOCK</code>, <code>ROWLOCK</code>) and cumulative membership terms, so a renewal adds remaining days instead of resetting the term.</li>
-              </ul>
-              <h4>Status</h4>
-              <p>Beta. It ran locally only and was not deployed to the cloud. The system is in a pilot, pending client investment.</p>
-            </div>
-            <aside class="case-aside">
-              <p class="status status-beta">Beta · local only</p>
-              <h4>Stack</h4>
-              <ul class="tags">
-                <li>C#</li>
-                <li>.NET Framework 4.8</li>
-                <li>WPF</li>
-                <li>SQL Server</li>
-                <li>ADO.NET</li>
-                <li>DigitalPersona SDK</li>
-              </ul>
-              <p class="repo-link"><a href="https://github.com/angelrodlIT-gif/gym-management-system-biometric" target="_blank" rel="noopener noreferrer">View the repository (MIT)<span class="sr-only"> (opens in a new tab)</span></a></p>
-            </aside>
-          </div>
+        function diagramIqtp(l) {
+          return '<svg viewBox="0 0 760 330" role="img" aria-label="' + esc(l.users + " → " + l.https + " → " + l.server + ": " + l.web + ", " + l.api + ", " + l.db) + '">' + defs +
+            box(10, 120, 170, 76, l.users, l.usersSub, "dg-ext") +
+            dgLink(184, 158, 248, 158, l.https) +
+            '<rect class="dg-frame" x="252" y="14" width="500" height="306" rx="18"/>' +
+            '<text class="dg-frame-label" x="270" y="40">' + esc(l.server) + "</text>" +
+            '<rect class="dg-docker" x="268" y="54" width="468" height="170" rx="14"/>' +
+            '<text class="dg-docker-label" x="284" y="76">' + esc(l.docker) + "</text>" +
+            box(284, 92, 118, 116, l.web, l.webSub) +
+            dgLink(404, 150, 422, 150) +
+            box(424, 92, 172, 116, l.api, l.apiSub, "dg-main") +
+            dgLink(598, 150, 616, 150) +
+            box(618, 92, 104, 116, l.db, l.dbSub) +
+            '<g class="dg-pill"><rect x="268" y="238" width="468" height="32" rx="16"/><text x="502" y="259">' + esc(l.mig + " · " + l.migSub) + "</text></g>" +
+            '<g class="dg-pill"><rect x="268" y="278" width="468" height="32" rx="16"/><text x="502" y="299">' + esc(l.tests) + "</text></g>" +
+            "</svg>";
+        }
 
-          <!--
-            DEMO MEDIA: gym
-            Screenshots live in assets/projects/gym/.
-            They are optimized copies of Docs/Images/ from
-            https://github.com/angelrodlIT-gif/gym-management-system-biometric
-            The source repo has no GIFs.
-            To add or replace media, drop a file in that folder and edit the list below.
-            See assets/projects/gym/README.md for the original filenames.
-          -->
-          <h4 class="gallery-heading">Screenshots</h4>
-          <ul class="gallery">
-            <li>
-              <button class="shot" type="button" data-caption="Dashboard">
-                <img src="assets/projects/gym/01-dashboard.webp" width="1067" height="712" alt="Gym app home screen with a sidebar, recent payments, and income charts." loading="lazy" decoding="async">
-                <span>Dashboard</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Members">
-                <img src="assets/projects/gym/02-members.webp" width="1068" height="709" alt="Members screen with a searchable table of status, plan, and dates." loading="lazy" decoding="async">
-                <span>Members</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Register a member">
-                <img src="assets/projects/gym/03-register-member.webp" width="1009" height="457" alt="Register member form for personal details, before fingerprint capture." loading="lazy" decoding="async">
-                <span>Register a member</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Fingerprint enrollment">
-                <img src="assets/projects/gym/04-fingerprint-enrollment.webp" width="1011" height="449" alt="Fingerprint enrollment step on a DigitalPersona reader, showing sample 3 of 4." loading="lazy" decoding="async">
-                <span>Fingerprint enrollment</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Membership plans">
-                <img src="assets/projects/gym/05-memberships.webp" width="1069" height="708" alt="Membership plans table with duration and price, and a form to add a plan." loading="lazy" decoding="async">
-                <span>Membership plans</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Payments">
-                <img src="assets/projects/gym/06-payments.webp" width="1071" height="709" alt="Payments screen with totals by membership type and a date filter." loading="lazy" decoding="async">
-                <span>Payments</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Register a payment">
-                <img src="assets/projects/gym/07-register-payment.webp" width="333" height="392" alt="Payment registration dialog with membership, price, and payment date." loading="lazy" decoding="async">
-                <span>Register a payment</span>
-              </button>
-            </li>
-            <li>
-              <button class="shot" type="button" data-caption="Visits">
-                <img src="assets/projects/gym/08-visits.webp" width="1069" height="711" alt="Visit registration screen with a short list of recorded visits." loading="lazy" decoding="async">
-                <span>Visits</span>
-              </button>
-            </li>
-          </ul>
-          <p class="note">Screenshots from the public repository, taken while the app ran locally. Names and amounts on screen are data inside the app, not results I am claiming here.</p>
-        </article>
+        function diagramSedarpe(l) {
+          return '<svg viewBox="0 0 760 300" role="img" aria-label="' + esc(l.internet + " → " + l.fw + " → " + l.core + " → " + l.srv + ", " + l.access + ", " + l.wifi) + '">' + defs +
+            box(10, 115, 110, 60, l.internet, "", "dg-ext") +
+            dgLink(124, 145, 166, 145) +
+            box(170, 105, 130, 80, l.fw, l.fwSub, "dg-main") +
+            dgLink(304, 145, 346, 145) +
+            box(350, 105, 140, 80, l.core, "") +
+            dgLink(492, 130, 556, 55) + dgLink(492, 145, 556, 145) + dgLink(492, 160, 556, 235) +
+            '<text class="dg-label" x="420" y="210">' + esc(l.trunk) + " →</text>" +
+            box(560, 14, 190, 82, l.srv, l.srvSub) +
+            box(560, 104, 190, 82, l.access, l.users + " · " + l.usersSub) +
+            box(560, 194, 190, 82, l.wifi, l.wifiSub) +
+            "</svg>";
+        }
 
-        <article class="case" id="document-review" aria-labelledby="doc-title">
-          <p class="kicker">02 · Instituto de Transparencia · Sep 2026 – Nov 2026</p>
-          <h3 id="doc-title">Document-review system for a state transparency office</h3>
-          <div class="case-layout">
-            <div class="copy">
-              <h4>Problem</h4>
-              <p>Attorneys at a state government transparency office (Instituto de Transparencia) needed a system to review documents.</p>
-              <h4>Role</h4>
-              <p>Developer. I built the system and deployed it on the office’s Linux server.</p>
-              <h4>What I built</h4>
-              <ul>
-                <li>An HTTPS service running in Docker on the agency’s Linux server, ready for a 2027 pilot.</li>
-                <li>The backend data model and quality checks: a 9-table PostgreSQL schema, transactional migrations with SHA-256 integrity checks and advisory locking, versioned data contracts, and validators with synthetic tests.</li>
-                <li>Notification-chronology validation and reconciliation tests, implemented in PostgreSQL and FastAPI.</li>
-              </ul>
-              <h4>Status</h4>
-              <p>Developed and deployed from September to November 2026. A real production test is still pending.</p>
-            </div>
-            <aside class="case-aside">
-              <p class="status status-ok">Deployed · pilot pending</p>
-              <h4>Stack</h4>
-              <ul class="tags">
-                <li>Python</li>
-                <li>FastAPI</li>
-                <li>PostgreSQL</li>
-                <li>Docker</li>
-                <li>Linux</li>
-                <li>HTTPS</li>
-              </ul>
-              <p class="note">No public repository for this project.</p>
-            </aside>
-          </div>
+        function evidence(ev, i) {
+          var docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>';
+          var body = '<figure class="diagram"><figcaption class="diagram-title">' + esc(ev.diagramTitle) + "</figcaption>" +
+              '<div class="diagram-scroll">' + (i === 0 ? diagramIqtp(ev.labels) : diagramSedarpe(ev.labels)) + "</div>" +
+              '<p class="note">' + esc(ev.caption) + "</p></figure>" +
+            '<ul class="docs">' + ev.docs.map(function (d) {
+              return "<li>" + docIcon + "<div><b>" + esc(d.title) + "</b><span>" + esc(d.detail) + "</span></div></li>";
+            }).join("") + "</ul>";
+          return '<details class="evidence" data-project="evidence-' + i + '"><summary><span>' + esc(ui.evidence) + '</span><span class="ev-count">' + esc(ev.diagramTitle) + " · " + ev.docs.length + '</span><span class="chev chev-sm" aria-hidden="true"></span></summary>' +
+            c.lazy(body) + "</details>";
+        }
 
-          <!--
-            DEMO MEDIA: document-review
-            Drop screenshots or a video in assets/projects/document-review/
-            (for example 01-screenshot.webp or demo.mp4).
-            Then replace the <figure class="media-placeholder"> below
-            with an <img> or <video controls> pointing at that file.
-            Do not add a repository URL.
-            See assets/projects/document-review/README.md.
-          -->
-          <h4 class="gallery-heading">Demo</h4>
-          <figure class="media-placeholder">
-            <figcaption>
-              <strong>Demo coming soon</strong>
-              <span>Screenshots or a short video of the deployed system will go here.</span>
-            </figcaption>
-          </figure>
-        </article>
+        function project(item, data) {
+          var media = "";
+          if (data.demo) {
+            var demoSrc = A(data.demo) + "?lang=" + c.lang;
+            media += '<p class="demo-heading">' + esc(ui.demoTitle) + "</p>" +
+              '<div class="demo-frame"><iframe src="' + demoSrc + '&embed=1" title="' + esc(ui.demoTitle) + '" scrolling="no"></iframe></div>' +
+              '<p class="note">' + esc(ui.demoNote) + ' <a href="' + demoSrc + '" target="_blank" rel="noopener">' + esc(ui.demoOpen) + " ↗" + c.newTab + "</a></p>";
+          }
+          if (data.gallery) {
+            media += '<details class="real-shots"><summary>' + esc(ui.realShots) + " (" + s.gallery.length + ")</summary>" + c.lazy('<ul class="gallery">' +
+              s.gallery.map(function (g, i) {
+                var cap = t.galleryCaptions[i];
+                return '<li><button class="shot" type="button" data-caption="' + esc(cap[0]) + '"><img src="' + A(g.src) + '" width="' + g.w + '" height="' + g.h + '" alt="' + esc(cap[1]) + '" loading="lazy" decoding="async"><span>' + esc(cap[0]) + "</span></button></li>";
+              }).join("") + '</ul><p class="note">' + esc(ui.screenshotsNote) + "</p>") + "</details>";
+          }
+          return '<details class="project" id="' + data.id + '" data-project="' + data.id + '">' +
+            '<summary><div class="grow">' +
+              '<div class="top"><span class="date">' + esc(item.dates) + '</span><span class="status' + (data.tone === "ok" ? " ok" : "") + '">' + esc(item.status) + "</span></div>" +
+              '<h3 style="margin-top:0.4rem">' + esc(item.title) + "</h3>" +
+              '<p class="meta">' + esc(item.subtitle) + "</p>" +
+              '<span class="hint"><span class="hint-text">' + esc(ui.expand) + "</span>" + (data.demo ? '<span class="demo-tag">' + esc(ui.demoShort) + "</span>" : "") + "</span>" +
+            '</div><span class="chev" aria-hidden="true"></span></summary>' +
+            '<div class="project-body">' +
+              '<ul class="bullets">' + item.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+              c.tags(data.stack, "pills") +
+              (data.repo ? '<p class="repo"><a href="' + data.repo + '" target="_blank" rel="noopener noreferrer">' + esc(ui.repo) + " →" + c.newTab + "</a></p>" : '<p class="note">' + esc(ui.noRepo) + "</p>") +
+              (media ? c.lazy(media) : "") +
+            "</div></details>";
+        }
 
-        <article class="case" id="brezal" aria-labelledby="brezal-title">
-          <p class="kicker">03 · Co-founder · Nov 2026 – present</p>
-          <h3 id="brezal-title">Brezal — software for notary offices in Mexico</h3>
-          <div class="case-layout">
-            <div class="copy">
-              <h4>Problem</h4>
-              <p>Brezal is a software startup for notary offices and law practices in Mexico. The product needed an AWS environment where the team could run demonstrations.</p>
-              <h4>Role</h4>
-              <p>Co-founder. I handle operations and business planning. I also finished the AWS deployment used for platform demonstrations. I did not build the application. Core development was done by my co-founder’s team.</p>
-              <h4>What I did</h4>
-              <ul>
-                <li>Operations and business planning for the startup.</li>
-                <li>Finished the AWS deployment. Demonstrations of the platform run on AWS.</li>
-              </ul>
-              <h4>Status</h4>
-              <p>The startup is on pause. There are no commercial outcomes to report.</p>
-            </div>
-            <aside class="case-aside">
-              <p class="status status-pause">On pause</p>
-              <h4>Stack</h4>
-              <ul class="tags">
-                <li>AWS (deployment and demos)</li>
-              </ul>
-              <p class="note">No public repository. The application stack belongs to the team that built the product.</p>
-            </aside>
-          </div>
+        document.getElementById("app").innerHTML =
+          '<a class="skip" href="#content">' + esc(ui.skip) + "</a>" +
+          '<header class="site-header"><div class="wrap header-inner">' +
+            '<a class="wordmark" href="#top">Angel<span>✦</span>Rodríguez</a>' +
+            '<nav id="site-nav" class="site-nav" aria-label="Primary"><ul>' +
+              keys.map(function (k) { return '<li><a href="#' + k + '">' + esc(ui.nav[k]) + "</a></li>"; }).join("") +
+            "</ul></nav>" +
+            '<div class="header-tools">' +
+              '<button class="lang-btn" type="button" data-lang-toggle></button>' +
+              '<button class="icon-btn" type="button" data-theme-toggle>' +
+                '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+                '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>' +
+              "</button>" +
+              '<button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">' + esc(ui.menu) + '</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+            "</div>" +
+          "</div></header>" +
 
-          <!--
-            DEMO MEDIA: brezal
-            Drop screenshots or a video in assets/projects/brezal/
-            (for example 01-screenshot.webp or demo.mp4).
-            Then replace the <figure class="media-placeholder"> below
-            with an <img> or <video controls> pointing at that file.
-            Do not link a repository for Brezal.
-            See assets/projects/brezal/README.md.
-          -->
-          <h4 class="gallery-heading">Demo</h4>
-          <figure class="media-placeholder">
-            <figcaption>
-              <strong>Demo coming soon</strong>
-              <span>Screenshots or a short video of the AWS demonstration will go here.</span>
-            </figcaption>
-          </figure>
-        </article>
+          '<main id="content">' +
+            '<section class="hero">' + art + '<div class="wrap hero-grid"><div>' +
+              '<p class="hello">' + esc(st.hello) + "</p>" +
+              "<h1>" + esc(s.name) + "</h1>" +
+              '<p class="headline">' + esc(t.hero.headline) + "</p>" +
+              '<p class="stack-line">' + s.stackLine.map(esc).join(" · ") + "</p>" +
+              '<p class="lede">' + esc(t.hero.lede) + "</p>" +
+              '<div class="actions">' +
+                '<a class="btn btn-primary" href="' + resume + '" download>' + down + esc(ui.resume) + "</a>" +
+                '<a class="btn btn-ghost" href="#about">' + esc(st.kicker) + " " + arrow + "</a>" +
+              "</div>" +
+              '<p class="loc"><span class="sticker"><i></i>' + esc(t.hero.facts[2]) + "</span>" + esc(t.hero.location) + "</p>" +
+            "</div>" +
+            "</div></section>" +
 
-        <article class="case" id="techcards" aria-labelledby="techcards-title">
-          <p class="kicker">Personal project · Nov 2026 – present</p>
-          <h3 id="techcards-title">TechCards SRS</h3>
-          <div class="case-layout">
-            <div class="copy">
-              <h4>Problem</h4>
-              <p>A spaced-repetition REST API (SM-2) for practicing technical English before interviews.</p>
-              <h4>Role</h4>
-              <p>Developer. I built the API and the test pipeline.</p>
-              <h4>What I built</h4>
-              <ul>
-                <li>54 endpoints, 7 PostgreSQL tables, and 9 Alembic migrations, using FastAPI, SQLAlchemy 2, and Docker Compose.</li>
-                <li>173 pytest tests passing in CI on GitHub Actions, on SQLite and PostgreSQL, including migration checks and a Docker image build.</li>
-                <li>The work is organized across 6 milestones, 40 issues, and 46 pull requests.</li>
-              </ul>
-              <h4>Status</h4>
-              <p>In progress. The repository is public.</p>
-            </div>
-            <aside class="case-aside">
-              <p class="status status-ok">In progress</p>
-              <h4>Stack</h4>
-              <ul class="tags">
-                <li>Python</li>
-                <li>FastAPI</li>
-                <li>PostgreSQL</li>
-                <li>SQLAlchemy 2</li>
-                <li>Alembic</li>
-                <li>Docker</li>
-                <li>GitHub Actions</li>
-                <li>pytest</li>
-              </ul>
-              <p class="repo-link"><a href="https://github.com/angelrodlIT-gif/techcards-srs" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only"> (opens in a new tab)</span></a></p>
-            </aside>
-          </div>
-        </article>
-      </div>
-    </section>
+            '<hr class="divider">' +
 
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="wrap">
-        <p class="section-kicker">Skills</p>
-        <h2 id="skills-title">Tools I use</h2>
-        <div class="skill-grid">
-          <article class="panel">
-            <h3>Cloud and DevOps</h3>
-            <ul class="tags">
-              <li>AWS (demos)</li>
-              <li>Docker</li>
-              <li>GitHub Actions</li>
-              <li>Linux (Debian)</li>
-              <li>VMware ESXi</li>
-              <li>Windows Server</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Networking</h3>
-            <ul class="tags">
-              <li>Cisco routing and switching</li>
-              <li>TCP/IP</li>
-              <li>Subnetting</li>
-              <li>Network segmentation</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Programming languages</h3>
-            <ul class="tags">
-              <li>Python</li>
-              <li>SQL</li>
-              <li>C#</li>
-              <li>Java</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Backend and data</h3>
-            <ul class="tags">
-              <li>FastAPI</li>
-              <li>PostgreSQL</li>
-              <li>SQLAlchemy 2</li>
-              <li>Alembic</li>
-              <li>SQL Server</li>
-              <li>ADO.NET</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Tools</h3>
-            <ul class="tags">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>pytest</li>
-              <li>Docker Compose</li>
-              <li>Technical documentation</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Languages</h3>
-            <ul class="tags">
-              <li>Spanish, native</li>
-              <li>English, B2</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+            '<section id="about" class="section"><div class="wrap">' +
+              '<p class="label">' + esc(st.kicker) + "</p>" +
+              "<h2>" + esc(st.title) + "</h2>" +
+              '<div class="story-grid">' +
+                '<ol class="chapters">' + st.chapters.map(function (ch) {
+                  return '<li class="chapter"><span class="when">' + esc(ch.when) + "</span><h3>" + esc(ch.title) + "</h3><p>" + esc(ch.text) + "</p>" +
+                    (ch.link ? '<a class="more" href="#' + ch.link + '" data-open="' + ch.link + '">' + esc(st.readMore) + " ↓</a>" : "") + "</li>";
+                }).join("") + "</ol>" +
+                '<aside class="glance"><p class="label">' + esc(st.glance) + '</p><ul class="arrow-list">' +
+                  t.metrics.map(function (m) { return "<li><b>" + esc(m.value) + "</b><span>" + esc(m.label) + "</span></li>"; }).join("") +
+                "</ul>" + c.tags(t.hero.facts, "pills") + "</aside>" +
+              "</div>" +
+            "</div></section>" +
 
-    <section id="certifications" class="section" aria-labelledby="cert-title">
-      <div class="wrap">
-        <p class="section-kicker">Certifications</p>
-        <h2 id="cert-title">Credentials</h2>
-        <div class="cert-grid">
-          <article class="panel">
-            <h3 class="cert-name">Cisco Certified Network Associate (CCNA)</h3>
-            <p>Cisco · Active</p>
-            <p class="muted">Cisco ID CSCO15055190</p>
-          </article>
-          <article class="panel">
-            <h3 class="cert-name">Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
-            <p>Oracle</p>
-            <p class="muted">No issue date is listed on the resume.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+            '<section id="experience" class="section"><div class="wrap">' +
+              '<p class="label">' + esc(ui.kickers.experience) + "</p>" +
+              "<h2>" + esc(ui.titles.experience) + "</h2>" +
+              t.experience.map(function (e, i) {
+                var data = s.experience[i];
+                var ev = t.evidence && t.evidence[i];
+                return '<article class="card" id="' + data.id + '">' +
+                  '<div class="top"><span class="date">' + esc(e.dates) + '</span><span class="status' + (data.tone === "ok" ? " ok" : "") + '">' + esc(e.status) + "</span></div>" +
+                  '<h3 style="margin-top:0.4rem">' + esc(e.role) + "</h3>" +
+                  '<p class="meta">' + esc(e.project) + "</p>" +
+                  '<p class="org">' + esc(e.org) + (e.note ? " · " + esc(e.note) : "") + "</p>" +
+                  '<ul class="bullets">' + e.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+                  c.tags(data.stack, "pills") +
+                  (ev ? evidence(ev, i) : "") + "</article>";
+              }).join("") +
+            "</div></section>" +
 
-    <section id="education" class="section" aria-labelledby="edu-title">
-      <div class="wrap">
-        <p class="section-kicker">Education</p>
-        <h2 id="edu-title">UAQROO</h2>
-        <article class="panel">
-          <h3 class="cert-name">Network Engineering</h3>
-          <p>Universidad Autónoma del Estado de Quintana Roo (UAQROO)</p>
-          <p class="muted">2022 – December 2026 (expected) · In progress</p>
-        </article>
-      </div>
-    </section>
+            '<section id="projects" class="section"><div class="wrap">' +
+              '<p class="label">' + esc(ui.kickers.projects) + "</p>" +
+              "<h2>" + esc(ui.titles.projects) + "</h2>" +
+              t.projects.map(function (p, i) { return project(p, s.projects[i]); }).join("") +
+            "</div></section>" +
 
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-panel">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Open to a junior remote role.</h2>
-          <p class="lede">Software, cloud (AWS), or data, for a team in the United States. I read every email. I am based in Chetumal, Quintana Roo, Mexico.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:angel.rodl.it@gmail.com?subject=Junior%20remote%20role">Email Angel</a>
-            <a class="btn btn-ghost" href="https://github.com/angelrodlIT-gif" target="_blank" rel="noopener noreferrer me">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/angel-gabriel-rodríguez-lópez-b796bb423" target="_blank" rel="noopener noreferrer me">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-          <p class="contact-mail"><a href="mailto:angel.rodl.it@gmail.com">angel.rodl.it@gmail.com</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
+            '<section id="skills" class="section"><div class="wrap">' +
+              '<p class="label">' + esc(ui.kickers.skills) + "</p>" +
+              "<h2>" + esc(ui.titles.skills) + "</h2>" +
+              '<div class="grid3">' + t.skills.map(function (name, i) {
+                return '<div class="card"><h3>' + esc(name) + "</h3>" + c.tags(s.skills[i], "pills") + "</div>";
+              }).join("") + "</div>" +
+            "</div></section>" +
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© 2026 Angel Gabriel Rodríguez López</p>
-      <p><a href="#top">Back to top</a> · <a href="assets/Angel-Rodriguez-Resume.pdf" download="Angel-Rodriguez-Resume.pdf">Resume (PDF)</a></p>
-    </div>
-  </footer>
+            '<section id="education" class="section"><div class="wrap">' +
+              '<p class="label">' + esc(ui.kickers.education) + "</p>" +
+              "<h2>" + esc(ui.titles.education) + "</h2>" +
+              '<div class="grid3">' +
+                '<div class="card"><h3>' + esc(t.education.degree) + "</h3><p>" + esc(t.education.school) + '</p><p class="muted">' + esc(t.education.detail) + "</p></div>" +
+                '<div class="card"><h3>' + esc(ui.certsTitle) + "</h3>" + t.certs.map(function (x) { return "<p>" + esc(x.name) + '<br><span class="muted">' + esc(x.detail) + "</span></p>"; }).join("") + "</div>" +
+                '<div class="card"><h3>' + esc(ui.languagesTitle) + "</h3>" + t.languages.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "</div>" +
+              "</div>" +
+            "</div></section>" +
 
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
-    <div class="lb-controls">
-      <button class="btn btn-ghost" type="button" data-lb-prev>Previous</button>
-      <button class="btn btn-ghost" type="button" data-lb-next>Next</button>
-      <button class="btn btn-primary" type="button" data-lb-close>Close</button>
-    </div>
-    <figure class="lb-figure">
-      <img id="lb-img" alt="">
-      <figcaption id="lb-cap"></figcaption>
-    </figure>
-  </dialog>
-  <script src="main.js" defer></script>
+            '<section id="contact" class="section"><div class="wrap"><div class="contact">' +
+              '<p class="spicy">' + esc(st.contactBox) + "</p>" +
+              "<h2>" + esc(ui.titles.contact) + "</h2>" +
+              "<p>" + esc(t.contact.lede) + "</p>" +
+              '<div class="actions">' +
+                '<a class="btn btn-primary" href="' + mailto + '">' + esc(ui.emailMe) + " " + arrow + "</a>" +
+                '<a class="btn btn-ghost" href="' + s.github + '" target="_blank" rel="noopener noreferrer me">GitHub' + c.newTab + "</a>" +
+                '<a class="btn btn-ghost" href="' + s.linkedin + '" target="_blank" rel="noopener noreferrer me">LinkedIn' + c.newTab + "</a>" +
+                '<a class="btn btn-ghost" href="' + resume + '" download>' + esc(ui.resumeShort) + "</a>" +
+              "</div>" +
+            "</div></div></section>" +
+          "</main>" +
+          '<footer><div class="wrap"><span>' + esc(t.footer) + '</span><a href="#top">' + esc(ui.backToTop) + " ↑</a></div></footer>";
+      }
+    };
+
+    // "See it below" links open the matching project before scrolling to it.
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-open]");
+      if (!link) return;
+      var target = document.getElementById(link.getAttribute("data-open"));
+      if (target && target.tagName === "DETAILS" && !target.open) target.open = true;
+    });
+  </script>
+  <script>
+    // Aurora cursor spotlight (desktop pointers only). Follows the cursor with no delay;
+    // requestAnimationFrame only batches updates to one per frame.
+    (function () {
+      var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+      if (!fine.matches) return;
+      var layer = document.querySelector(".spotlight");
+      var a = layer.querySelector(".a"), b = layer.querySelector(".b");
+      var x = 0, y = 0, raf = 0;
+
+      function paint() {
+        raf = 0;
+        a.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+        b.style.transform = "translate3d(" + x + "px," + (y + 40) + "px,0)";
+      }
+
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        x = e.clientX; y = e.clientY;
+        layer.classList.add("on");
+        if (!raf) raf = requestAnimationFrame(paint);
+        var card = e.target.closest(".card, details.project, .contact");
+        if (card) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        }
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", function () { layer.classList.remove("on"); });
+      window.addEventListener("blur", function () { layer.classList.remove("on"); });
+    })();
+  </script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/common.js"></script>
 </body>
 </html>

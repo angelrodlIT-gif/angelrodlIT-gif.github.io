@@ -20,3 +20,7 @@ Source folder: `Docs/Images/`. That repository has screenshots and no GIFs.
 To replace a shot, export a new image with the same filename and update the `width` and `height` attributes on the matching `<img>` in `index.html` (search for `DEMO MEDIA: gym`).
 
 To add a GIF or another image, drop the file in this folder and add another `<li>` in that gallery.
+
+## Interactive demo
+
+The portfolio no longer leads with these screenshots. The Gym project now embeds the browser simulation in `demo/gym/`, and these screenshots sit in a collapsed “Screenshots of the real app” section below it as evidence of the real WPF app.
